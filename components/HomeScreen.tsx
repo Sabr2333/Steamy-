@@ -415,18 +415,16 @@ export default function HomeScreen() {
         </Text>
       </View>
       
-      {/* Spacer voor extra scroll hoogte */}
-      <View style={{ height: 800 }} />
-
-      </ScrollView>
-
-      {/* Video Resultaten Sectie - Buiten de hoofdscrollview */}
+      {/* Video Resultaten Sectie */}
       <View style={styles.videosContainer}>
         <ScrollView
           horizontal={true}
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.videosContent}
           scrollEnabled={true}
+          nestedScrollEnabled={false}
+          directionalLockEnabled={true}
+          decelerationRate="normal"
         >
           <View style={styles.videoCard}>
             <Video
@@ -452,6 +450,11 @@ export default function HomeScreen() {
           </View>
         </ScrollView>
       </View>
+      
+      {/* Spacer voor extra scroll hoogte */}
+      <View style={{ height: 800 }} />
+
+      </ScrollView>
 
       {/* Content */}
       <View style={styles.content}>
@@ -787,7 +790,6 @@ const styles = StyleSheet.create({
   },
   // Videos styling
   videosContainer: {
-    position: 'relative',
     paddingHorizontal: 20,
     paddingVertical: 20,
     backgroundColor: '#000000',
